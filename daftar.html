@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pendaftaran | Bintang Academy</title>
+    <link rel="icon" href="favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="custom.css" rel="stylesheet" />
+  </head>
+  <body class="tema-cerah d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg py-2 navbar-bright">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Bintang Academy</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto ms-lg-4 gap-lg-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="program.html">Paket Belajar</a></li>
+            <li class="nav-item"><a class="nav-link active" href="daftar.html">Pendaftaran</a></li>
+          </ul>
+          <a class="btn btn-primary rounded-pill px-4 py-2" href="daftar.html">Daftar sekarang</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1">
+      <header class="banner-daftar">
+        <div class="container position-relative">
+          <a class="kembali" href="program.html" aria-label="Kembali ke paket belajar">←</a>
+          <h1 class="h3 fw-bold text-white mb-0" id="nama-kat">Pendaftaran Bintang Academy</h1>
+        </div>
+      </header>
+
+      <div class="container checkout">
+        <form id="form" class="row g-4 justify-content-center">
+          <div class="col-lg-8" id="kolom-data">
+            <div class="kotak">
+              <h2 class="h5 fw-bold mb-3">Data pendaftar</h2>
+
+              <label class="form-label w-100">
+                Kategori Paket
+                <select class="form-select mt-1" id="kat" required>
+                  <option value="">-- Pilih kategori paket (UTBK / TKA / Ujian Mandiri) --</option>
+                </select>
+              </label>
+
+              <label class="form-label w-100 mt-2">
+                Nama lengkap
+                <input class="form-control mt-1" name="nama" placeholder="Masukkan nama lengkap" required />
+              </label>
+              <label class="form-label w-100 mt-2">
+                Asal sekolah
+                <input class="form-control mt-1" name="sekolah" placeholder="Contoh: SMA Negeri 1 Yogyakarta" required />
+              </label>
+              <label class="form-label w-100 mt-2">
+                Nomor WhatsApp
+                <input class="form-control mt-1" type="tel" name="whatsapp" placeholder="Contoh: 081234567890" required />
+              </label>
+
+              <hr class="my-3" />
+
+              <label class="h6 fw-bold w-100">
+                Pilih metode pembayaran
+                <select class="form-select mt-2" id="metode-pilih">
+                  <option value="">Pilih metode</option>
+                  <option value="qris">QRIS</option>
+                  <option value="va">Transfer VA</option>
+                  <option value="ewallet">E-wallet</option>
+                </select>
+              </label>
+
+              <hr class="my-3" />
+
+              <p class="h6 fw-bold mb-2">Gunakan kode diskon</p>
+              <button type="button" class="promo" id="lihat">Lihat promo yang tersedia ›</button>
+              <input class="form-control mt-2" name="voucher" placeholder="Atau ketik kode voucher" aria-label="Kode voucher" autocomplete="off" />
+
+              <hr class="my-3" />
+
+              <div id="area-ringkasan" class="d-none">
+                <div class="kilat">
+                  Pendaftaran dan diskon 10% ditutup dalam
+                  <b class="d-block" id="sisa"></b>
+                </div>
+                <p class="mt-3" id="rincian"></p>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg rounded-pill w-100 mt-2" id="beli">Beli Paket</button>
+              <p class="fw-bold mt-2 mb-0 text-center" id="status" role="status"></p>
+
+              <input type="hidden" name="total" />
+              <input type="hidden" name="metode" />
+            </div>
+          </div>
+
+          <div class="col-lg-7 d-none" id="kolom-paket">
+            <div class="kotak mb-3">
+              <h2 class="h5 fw-bold mb-3" id="judul-kolom-paket">Pilih Paket Belajar</h2>
+              <div id="daftar-paket"></div>
+            </div>
+            <div class="kotak">
+              <h3 class="h6 fw-bold">Cara mendaftar</h3>
+              <ol class="text-soft small mb-0">
+                <li>Pilih kategori paket &amp; paket belajar yang diinginkan.</li>
+                <li>Lengkapi data pendaftar, masukkan voucher bila ada, lalu pilih metode pembayaran.</li>
+                <li>Selesaikan pembayaran dan mulai belajar bersama Bintang Academy.</li>
+              </ol>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer-modern mt-auto">
+      <div class="container py-5">
+        <div class="row g-4 justify-content-between align-items-start">
+          <div class="col-lg-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="footer-logo-box">
+                <i class="bi bi-stars"></i>
+              </div>
+              <div class="footer-brand">BINTANG ACADEMY</div>
+            </div>
+            <p class="footer-desc mb-1">Jl. Kaliurang KM 5,5, Depok, Sleman, DI Yogyakarta 55281</p>
+            <p class="footer-desc mb-0">Buka setiap hari Senin–Sabtu pukul 08.00 – 20.00 WIB.</p>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="footer-heading">KONTAK</h4>
+            <ul class="list-unstyled footer-contact-list mb-0">
+              <li>
+                <i class="bi bi-whatsapp"></i>
+                <a href="https://wa.me/6281234567890" class="footer-link">+62 812-3456-7890</a>
+              </li>
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:halo@bintangacademy.id" class="footer-link">halo@bintangacademy.id</a>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt"></i>
+                <span>Sleman, DI Yogyakarta</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="footer-heading">MEDIA SOSIAL</h4>
+            <div class="d-flex gap-2 mb-3">
+              <a href="#" class="social-circle" aria-label="Instagram" title="Instagram @bintangacademy.id">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="social-circle" aria-label="TikTok" title="TikTok @bintangacademy">
+                <i class="bi bi-tiktok"></i>
+              </a>
+              <a href="https://wa.me/6281234567890" class="social-circle" aria-label="WhatsApp" title="WhatsApp Bintang Academy">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+            <p class="footer-desc mb-0">Ikuti @bintangacademy.id untuk info tryout, promo, dan tips lolos PTN terbaru.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom text-center mt-5 pt-3">© Copyright 2026, All Rights Reserved by Bintang Academy</div>
+      </div>
+    </footer>
+
+    <!-- Popup Pembayaran Rapi & Proporsional -->
+    <dialog id="pop" class="p-3 p-sm-4">
+      <h2 class="h5 fw-bold text-center mb-3" id="judul"></h2>
+
+      <div id="qr-wrap" class="text-center mb-3">
+        <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=BintangAcademyPayment" alt="Kode QR Pembayaran" width="150" height="150" class="rounded-3 border p-2 bg-white shadow-sm" />
+      </div>
+
+      <div id="cara" class="small text-soft bg-light rounded-3 p-3 mb-2"></div>
+
+      <label class="form-label w-100 mb-2 small fw-semibold">
+        Kode voucher (BINTANG15 / LESKITA15)
+        <input class="form-control form-control-sm mt-1 py-2" id="v2" placeholder="Masukkan kode voucher" autocomplete="off" />
+      </label>
+
+      <div id="rincian2" class="bg-light rounded-3 p-2 px-3 mb-2 small"></div>
+
+      <p class="fw-bold text-center text-primary small mb-2" id="hasil" role="status"></p>
+
+      <button type="button" class="btn btn-primary rounded-pill w-100 py-2 fw-bold" id="ok">OK</button>
+    </dialog>
+
+    <dialog id="dpromo" class="p-4">
+      <h2 class="h5 fw-bold mb-2">Promo tersedia</h2>
+      <p class="text-soft mb-3"><b>LESKITA15</b><br />Potongan tambahan 15% untuk semua paket.</p>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary rounded-pill flex-grow-1" id="pakai">Pakai voucher</button>
+        <button type="button" class="btn btn-outline-bright rounded-pill" id="batal">Tutup</button>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const KATEGORI = {
+        utbk: "Persiapan UTBK",
+        tka: "Persiapan TKA",
+        um: "Ujian Mandiri",
+      };
+
+      const JADWAL = {
+        utbk: {
+          mulai: "2027-01-04",
+          periode: "4 Januari – 16 April 2027",
+          sesi: 30,
+          ujian: "Menuju UTBK-SNBT 20–29 April 2027",
+        },
+        tka: {
+          mulai: "2026-07-05",
+          periode: "5 Juli – 22 Oktober 2026",
+          sesi: 32,
+          ujian: "20 September – 20 Oktober 2026",
+        },
+        um: {
+          mulai: "2027-05-03",
+          periode: "3 Mei – 9 Juli 2027",
+          sesi: 20,
+          ujian: "Menuju seleksi mandiri PTN, jadwal mengikuti tiap kampus",
+        },
+      };
+
+      const PAKET = [
+        {
+          k: "utbk",
+          n: "UTBK Reguler",
+          h: 2250000,
+          d: "Paling hemat, belajar seru bareng teman seperjuangan.",
+          f: ["Kelas maksimal 20 siswa", "Tes potensi skolastik, literasi, penalaran matematika", "Tryout rutin"],
+        },
+        {
+          k: "utbk",
+          n: "UTBK Semi Privat",
+          h: 3300000,
+          d: "Kelompok kecil, lebih leluasa bertanya dan diskusi.",
+          f: ["Kelompok 3–6 siswa", "Tes potensi skolastik, literasi, penalaran matematika", "Pembahasan soal lebih rinci"],
+        },
+        {
+          k: "utbk",
+          n: "UTBK Privat",
+          h: 4800000,
+          d: "Fokus penuh 1-on-1 sesuai kebutuhan dan targetmu.",
+          f: ["Satu siswa satu pengajar", "Jadwal fleksibel", "Materi fokus ke kelemahanmu"],
+        },
+        {
+          k: "tka",
+          n: "TKA Wajib + Soshum",
+          h: 2080000,
+          d: "Untuk incaran jurusan sosial humaniora favorit.",
+          f: ["Matematika, Bahasa Indonesia, Bahasa Inggris", "Pilihan Ekonomi, Sosiologi, Geografi, Sejarah", "Rangkuman konsep dan analisis kasus"],
+        },
+        {
+          k: "tka",
+          n: "TKA Wajib + Saintek",
+          h: 2240000,
+          d: "Untuk incaran jurusan sains, kedokteran, dan teknik.",
+          f: ["Matematika, Bahasa Indonesia, Bahasa Inggris", "Pilihan Matematika Lanjut, Fisika, Kimia, Biologi", "Latihan hitungan bertahap"],
+        },
+        {
+          k: "um",
+          n: "Ujian Mandiri Soshum",
+          h: 1700000,
+          d: "Persiapan seleksi mandiri rumpun soshum.",
+          f: ["Latihan soal tipe ujian mandiri", "Pendampingan memilih jurusan", "Pembahasan soal soshum"],
+        },
+        {
+          k: "um",
+          n: "Ujian Mandiri Saintek",
+          h: 1800000,
+          d: "Persiapan seleksi mandiri rumpun saintek.",
+          f: ["Soal sains dan hitungan tingkat lanjut", "Latihan manajemen waktu", "Simulasi berkala"],
+        },
+      ];
+
+      const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+      const akhir = (p) => Math.round((p.h * 9) / 10);
+
+      const ceklis = (p) => {
+        const j = JADWAL[p.k];
+        return [...p.f, `${j.sesi} pertemuan, 2 kali seminggu @90 menit`, `Periode ${j.periode}`].map((item) => `<li>${item}</li>`).join("");
+      };
+
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyTSuYf1DH9r1pLeVLdULyhVyKVUrpx_qG1VKWSDHI1wJF5u82csAaGzq2T0-w5RLMpIw/exec";
+      const $ = (id) => document.getElementById(id);
+
+      const f = $("form");
+      const s = $("status");
+      const pop = $("pop");
+      const v2 = $("v2");
+      const kat = $("kat");
+      const kolomData = $("kolom-data");
+      const kolomPaket = $("kolom-paket");
+      const areaRingkasan = $("area-ringkasan");
+      const qrWrap = $("qr-wrap");
+      const btnOk = $("ok");
+      const q = new URLSearchParams(location.search);
+
+      let pilih = null;
+
+      for (const k in KATEGORI) {
+        kat.add(new Option(KATEGORI[k], k));
+      }
+
+      const cara = {
+        qris: ["Bayar dengan QRIS", '<ol class="mb-0 ps-3 d-grid gap-1"><li>Buka aplikasi bank atau e-wallet.</li><li>Pindai kode QR di atas.</li><li>Cek nominal, lalu konfirmasi.</li></ol>'],
+        va: [
+          "Transfer Virtual Account",
+          '<p class="mb-2">Nomor VA: <b>8808 0000 1234 5678</b></p><ol class="mb-0 ps-3 d-grid gap-1"><li>Buka m-banking, pilih Transfer lalu Virtual Account.</li><li>Masukkan nomor VA di atas.</li><li>Cek nominal, lalu konfirmasi.</li></ol>',
+        ],
+        ewallet: [
+          "Bayar dengan E-wallet",
+          '<p class="mb-2">GoPay, OVO, atau DANA: <b>0812 3456 7890</b></p><ol class="mb-0 ps-3 d-grid gap-1"><li>Buka aplikasi e-wallet.</li><li>Pilih Kirim ke nomor di atas.</li><li>Masukkan nominal, lalu konfirmasi.</li></ol>',
+        ],
+      };
+
+      function hitung() {
+        if (!pilih) return;
+        const dasar = akhir(pilih);
+        const kode = f.voucher.value.trim().toUpperCase();
+        const potong = kode === "LESKITA15" || kode === "BINTANG15" ? Math.round(dasar * 0.15) : 0;
+        const total = dasar - potong;
+
+        f.total.value = total;
+        const catatan = potong
+          ? `<div class="d-flex justify-content-between mb-1"><span>Potongan voucher:</span><span class="text-success fw-semibold">-${rp(potong)}</span></div>`
+          : kode
+            ? '<div class="text-danger mb-1">Kode voucher tidak dikenal</div>'
+            : "";
+
+        const htmlRincian = `
+        <div class="d-flex justify-content-between mb-1">
+          <span>Biaya setelah diskon 10%:</span>
+          <span class="fw-semibold">${rp(dasar)}</span>
+        </div>
+        ${catatan}
+        <hr class="my-2">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold">Total harga:</span>
+          <strong class="h6 mb-0 text-primary fw-bold">${rp(total)}</strong>
+        </div>`;
+
+        $("rincian").innerHTML = htmlRincian;
+        $("rincian2").innerHTML = htmlRincian;
+      }
+
+      function aturLayout() {
+        if (!kat.value || !pilih) {
+          kolomData.className = "col-lg-8";
+          kolomPaket.classList.add("d-none");
+          areaRingkasan.classList.add("d-none");
+          $("nama-kat").textContent = "Pendaftaran Bintang Academy";
+          return;
+        }
+
+        kolomData.className = "col-lg-5";
+        kolomPaket.classList.remove("d-none");
+        areaRingkasan.classList.remove("d-none");
+        $("nama-kat").textContent = KATEGORI[pilih.k];
+        $("judul-kolom-paket").textContent = "Pilih Paket " + KATEGORI[pilih.k];
+      }
+
+      function tampil() {
+        aturLayout();
+        if (!pilih) return;
+
+        $("daftar-paket").innerHTML = PAKET.filter((p) => p.k === pilih.k)
+          .map((p) => {
+            const on = p === pilih;
+            return `
+            <label class="paket ${on ? "aktif" : ""}">
+              <span class="d-flex justify-content-between gap-3">
+                <b class="h5">${p.n}</b>
+                <input type="radio" class="form-check-input" name="program" value="${p.n}" ${on ? "checked" : ""}>
+              </span>
+              <span class="d-block text-soft small">${p.d}</span>
+              ${on ? `<b class="d-block my-2 small">Paket sudah termasuk:</b><ul class="ceklis dua">${ceklis(p)}</ul>` : ""}
+              <span class="d-block text-end border-top pt-2">
+                <s class="text-soft small">${rp(p.h)}</s>
+                <b class="text-primary h5 ms-1">${rp(akhir(p))}</b> <span class="text-soft small">/paket</span>
+              </span>
+            </label>`;
+          })
+          .join("");
+        hitung();
+        sisaWaktu();
+      }
+
+      async function kirim() {
+        btnOk.disabled = true;
+        v2.disabled = true;
+        $("hasil").textContent = "Menyimpan pendaftaran...";
+        s.textContent = "Mengirim...";
+
+        try {
+          const r = await fetch(scriptURL, { method: "POST", body: new FormData(f) });
+          const d = await r.json();
+          if (d.result !== "success") throw new Error("Gagal");
+          f.reset();
+          kat.value = "";
+          pilih = null;
+          tampil();
+          pop.close();
+          s.textContent = "Pendaftaran berhasil dikirim!";
+        } catch {
+          $("hasil").textContent = "Gagal mengirim. Coba klik OK lagi.";
+          s.textContent = "Gagal mengirim. Coba lagi.";
+          btnOk.disabled = false;
+          v2.disabled = false;
+        }
+      }
+
+      function bayar() {
+        if (!kat.value || !pilih) {
+          s.textContent = "Pilih kategori paket terlebih dahulu.";
+          return;
+        }
+        const m = $("metode-pilih");
+        if (!m.value) {
+          s.textContent = "Pilih metode pembayaran dulu.";
+          return;
+        }
+        s.textContent = "";
+        if (!f.reportValidity()) return;
+
+        const [judul, isi] = cara[m.value];
+        f.metode.value = m.selectedOptions[0].text;
+        $("judul").textContent = judul;
+        $("cara").innerHTML = isi;
+
+        // Tampilkan QR hanya untuk metode QRIS
+        qrWrap.classList.toggle("d-none", m.value !== "qris");
+
+        v2.value = f.voucher.value;
+        v2.disabled = false;
+        btnOk.disabled = false;
+        $("hasil").textContent = "";
+        hitung();
+        pop.showModal();
+      }
+
+      $("metode-pilih").addEventListener("change", () => {
+        if ($("metode-pilih").value) s.textContent = "";
+      });
+      $("beli").addEventListener("click", bayar);
+
+      kat.addEventListener("change", () => {
+        s.textContent = "";
+        pilih = kat.value ? PAKET.find((p) => p.k === kat.value) : null;
+        tampil();
+      });
+
+      $("daftar-paket").addEventListener("change", (e) => {
+        const ditemukan = PAKET.find((p) => p.n === e.target.value);
+        if (ditemukan) {
+          pilih = ditemukan;
+          tampil();
+        }
+      });
+
+      $("lihat").addEventListener("click", () => $("dpromo").showModal());
+      $("batal").addEventListener("click", () => $("dpromo").close());
+      $("pakai").addEventListener("click", () => {
+        f.voucher.value = "LESKITA15";
+        hitung();
+        $("dpromo").close();
+      });
+
+      function sisaWaktu() {
+        if (!pilih) return;
+        const batas = new Date(JADWAL[pilih.k].mulai + "T00:00:00");
+        const d = Math.floor(Math.max(0, batas - Date.now()) / 1000);
+        const dua = (n) => String(n).padStart(2, "0");
+        $("sisa").textContent = `${Math.floor(d / 86400)} hari ${dua(Math.floor(d / 3600) % 24)}:${dua(Math.floor(d / 60) % 60)}:${dua(d % 60)}`;
+      }
+      setInterval(sisaWaktu, 1000);
+
+      v2.addEventListener("input", () => {
+        f.voucher.value = v2.value;
+        hitung();
+      });
+
+      btnOk.addEventListener("click", kirim);
+
+      const programURL = q.get("program");
+      if (programURL) {
+        const ditemukan = PAKET.find((p) => p.n === programURL);
+        if (ditemukan) {
+          pilih = ditemukan;
+          kat.value = ditemukan.k;
+        }
+      }
+
+      f.addEventListener("input", hitung);
+      f.addEventListener("submit", (e) => e.preventDefault());
+      tampil();
+    </script>
+  </body>
+</html>

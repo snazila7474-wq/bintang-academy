@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paket Belajar | Bintang Academy</title>
+    <link rel="icon" href="favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="custom.css" rel="stylesheet" />
+  </head>
+  <body class="tema-cerah d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg py-2 navbar-bright">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Bintang Academy</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav me-auto ms-lg-4 gap-lg-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" href="program.html">Paket Belajar</a></li>
+            <li class="nav-item"><a class="nav-link" href="daftar.html">Pendaftaran</a></li>
+          </ul>
+          <a class="btn btn-primary rounded-pill px-4 py-2" href="daftar.html">Daftar sekarang</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1">
+      <div class="container py-5">
+        <div class="text-center mb-4">
+          <h1 class="h2 fw-bolder">Pilih <span class="text-gradient">Paket Belajar</span> Terbaikmu</h1>
+          <p class="text-soft mb-0">Sesuaikan kebutuhan belajar dengan target kampus impianmu.</p>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 pb-4">
+          <button type="button" class="chip aktif" data-k="">Semua</button>
+          <button type="button" class="chip" data-k="utbk">UTBK</button>
+          <button type="button" class="chip" data-k="tka">TKA</button>
+          <button type="button" class="chip" data-k="um">Ujian Mandiri</button>
+        </div>
+
+        <section id="utbk"></section>
+        <section id="tka"></section>
+        <section id="um"></section>
+      </div>
+    </main>
+
+    <footer class="footer-modern mt-auto">
+      <div class="container py-5">
+        <div class="row g-4 justify-content-between align-items-start">
+          <div class="col-lg-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="footer-logo-box">
+                <i class="bi bi-stars"></i>
+              </div>
+              <div class="footer-brand">BINTANG ACADEMY</div>
+            </div>
+            <p class="footer-desc mb-1">Jl. Kaliurang KM 5,5, Depok, Sleman, DI Yogyakarta 55281</p>
+            <p class="footer-desc mb-0">Buka setiap hari Senin–Sabtu pukul 08.00 – 20.00 WIB.</p>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="footer-heading">KONTAK</h4>
+            <ul class="list-unstyled footer-contact-list mb-0">
+              <li>
+                <i class="bi bi-whatsapp"></i>
+                <a href="https://wa.me/6281234567890" class="footer-link">+62 812-3456-7890</a>
+              </li>
+              <li>
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:halo@bintangacademy.id" class="footer-link">halo@bintangacademy.id</a>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt"></i>
+                <span>Sleman, DI Yogyakarta</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <h4 class="footer-heading">MEDIA SOSIAL</h4>
+            <div class="d-flex gap-2 mb-3">
+              <a href="#" class="social-circle" aria-label="Instagram" title="Instagram @bintangacademy.id">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="social-circle" aria-label="TikTok" title="TikTok @bintangacademy">
+                <i class="bi bi-tiktok"></i>
+              </a>
+              <a href="https://wa.me/6281234567890" class="social-circle" aria-label="WhatsApp" title="WhatsApp Bintang Academy">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+            <p class="footer-desc mb-0">Ikuti @bintangacademy.id untuk info tryout, promo, dan tips lolos PTN terbaru.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom text-center mt-5 pt-3">© Copyright 2026, All Rights Reserved by Bintang Academy</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const KATEGORI = {
+        utbk: "Persiapan UTBK",
+        tka: "Persiapan TKA",
+        um: "Ujian Mandiri",
+      };
+
+      const JADWAL = {
+        utbk: {
+          mulai: "2027-01-04",
+          periode: "4 Januari – 16 April 2027",
+          sesi: 30,
+          ujian: "Menuju UTBK-SNBT 20–29 April 2027",
+        },
+        tka: {
+          mulai: "2026-07-05",
+          periode: "5 Juli – 22 Oktober 2026",
+          sesi: 32,
+          ujian: "20 September – 20 Oktober 2026",
+        },
+        um: {
+          mulai: "2027-05-03",
+          periode: "3 Mei – 9 Juli 2027",
+          sesi: 20,
+          ujian: "Menuju seleksi mandiri PTN, jadwal mengikuti tiap kampus",
+        },
+      };
+
+      const PAKET = [
+        {
+          k: "utbk",
+          n: "UTBK Reguler",
+          h: 2250000,
+          d: "Paling hemat, belajar seru bareng teman seperjuangan.",
+          f: ["Kelas maksimal 20 siswa", "Tes potensi skolastik, literasi, penalaran matematika", "Tryout rutin"],
+        },
+        {
+          k: "utbk",
+          n: "UTBK Semi Privat",
+          h: 3300000,
+          d: "Kelompok kecil, lebih leluasa bertanya dan diskusi.",
+          f: ["Kelompok 3–6 siswa", "Tes potensi skolastik, literasi, penalaran matematika", "Pembahasan soal lebih rinci"],
+        },
+        {
+          k: "utbk",
+          n: "UTBK Privat",
+          h: 4800000,
+          d: "Fokus penuh 1-on-1 sesuai kebutuhan dan targetmu.",
+          f: ["Satu siswa satu pengajar", "Jadwal fleksibel", "Materi fokus ke kelemahanmu"],
+        },
+        {
+          k: "tka",
+          n: "TKA Wajib + Soshum",
+          h: 2080000,
+          d: "Untuk incaran jurusan sosial humaniora favorit.",
+          f: ["Matematika, Bahasa Indonesia, Bahasa Inggris", "Pilihan Ekonomi, Sosiologi, Geografi, Sejarah", "Rangkuman konsep dan analisis kasus"],
+        },
+        {
+          k: "tka",
+          n: "TKA Wajib + Saintek",
+          h: 2240000,
+          d: "Untuk incaran jurusan sains, kedokteran, dan teknik.",
+          f: ["Matematika, Bahasa Indonesia, Bahasa Inggris", "Pilihan Matematika Lanjut, Fisika, Kimia, Biologi", "Latihan hitungan bertahap"],
+        },
+        {
+          k: "um",
+          n: "Ujian Mandiri Soshum",
+          h: 1700000,
+          d: "Persiapan seleksi mandiri rumpun soshum.",
+          f: ["Latihan soal tipe ujian mandiri", "Pendampingan memilih jurusan", "Pembahasan soal soshum"],
+        },
+        {
+          k: "um",
+          n: "Ujian Mandiri Saintek",
+          h: 1800000,
+          d: "Persiapan seleksi mandiri rumpun saintek.",
+          f: ["Soal sains dan hitungan tingkat lanjut", "Latihan manajemen waktu", "Simulasi berkala"],
+        },
+      ];
+
+      const rp = (n) => "Rp" + Math.round(n).toLocaleString("id-ID");
+      const akhir = (p) => Math.round((p.h * 9) / 10);
+
+      const ceklis = (p) => {
+        const j = JADWAL[p.k];
+        return [...p.f, `${j.sesi} pertemuan, 2 kali seminggu @90 menit`, `Periode ${j.periode}`].map((item) => `<li>${item}</li>`).join("");
+      };
+
+      for (const k in KATEGORI) {
+        const container = document.getElementById(k);
+        if (!container) continue;
+
+        const cards = PAKET.filter((p) => p.k === k)
+          .map(
+            (p) => `
+          <div class="col-md-6 col-lg-4">
+            <article class="produk">
+              <header>
+                <h3 class="h5 fw-bold mb-1">${p.n}</h3>
+                <p class="mb-0 small text-soft">${p.d}</p>
+              </header>
+              <div class="isi">
+                <ul class="ceklis">${ceklis(p)}</ul>
+                <div class="harga">
+                  <small class="d-block text-soft">Harga paket</small>
+                  <s class="text-soft small">${rp(p.h)}</s>
+                  <span class="badge bg-danger ms-1">Diskon 10%</span><br>
+                  <strong>${rp(akhir(p))}</strong> <span class="text-soft small">/paket</span>
+                </div>
+                <a class="btn btn-primary rounded-pill w-100 mt-3" href="daftar.html?program=${encodeURIComponent(p.n)}">
+                  Daftar paket
+                </a>
+              </div>
+            </article>
+          </div>`,
+          )
+          .join("");
+
+        container.innerHTML = `
+        <div class="text-center mt-4 mb-3">
+          <h2 class="h4 fw-bold mb-1">${KATEGORI[k]}</h2>
+          <p class="text-soft mb-0">${JADWAL[k].ujian}</p>
+        </div>
+        <div class="row g-4 justify-content-center mb-5">${cards}</div>`;
+      }
+
+      const chips = document.querySelectorAll(".chip");
+      function filterKategori(kat) {
+        chips.forEach((chip) => {
+          chip.classList.toggle("aktif", chip.dataset.k === kat);
+        });
+        for (const k in KATEGORI) {
+          const section = document.getElementById(k);
+          if (section) section.hidden = kat !== "" && kat !== k;
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => filterKategori(chip.dataset.k));
+      });
+
+      const hash = location.hash.replace("#", "");
+      if (hash && KATEGORI[hash]) {
+        filterKategori(hash);
+      }
+    </script>
+  </body>
+</html>
